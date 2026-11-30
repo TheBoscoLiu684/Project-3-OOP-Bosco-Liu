@@ -55,7 +55,11 @@ public class PlayerScript : CharacterScript
         {
             WeaponSwitch(1);
         }
-        
+        if (Keyboard.current.digit3Key.wasPressedThisFrame)
+        {
+            WeaponSwitch(2);
+        }
+
     }
 
     void WeaponSwitch(int gunIndex)

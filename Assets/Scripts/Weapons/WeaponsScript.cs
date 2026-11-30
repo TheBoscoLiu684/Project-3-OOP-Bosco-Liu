@@ -11,6 +11,7 @@ public class WeaponsScript : ObjectScript
     public float range;
     public int magCap;
     public int ammo;
+    public int resAmmo;
     public float reloadTime;
     public ParticleSystem muzzleFlash;
     public Transform muzzle;
@@ -36,7 +37,7 @@ public class WeaponsScript : ObjectScript
         }
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {
-            Reload();
+            StartCoroutine(Reload());
         }
     }
 
@@ -55,9 +56,19 @@ public class WeaponsScript : ObjectScript
         
     }
 
-    protected virtual void Reload()
+    protected virtual IEnumerator Reload()
     {
-        ammo = magCap;
+        if (ammo >= magCap || resAmmo <= 0)
+            yield break;
+
+        Debug.Log("reloading");
+        yield return new WaitForSeconds(reloadTime);
+        int neededAmmo = magCap - ammo;//calculates how many bullets missing
+        int ammoToReload = Mathf.Min(neededAmmo, resAmmo);//ensures that ammo doesn't overflow
+
+        ammo += ammoToReload;//fill mag
+        resAmmo -= ammoToReload;//remove from reserves
+
     }
 
     protected virtual IEnumerator HideBulletTrail()
