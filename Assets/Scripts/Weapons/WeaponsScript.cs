@@ -18,9 +18,11 @@ public class WeaponsScript : ObjectScript
     public LineRenderer bulletTrail;
 
     public Camera cam;
+
+    //private InputAction shootInput;
     void Start()
     {
-        
+        //shootInput = InputSystem.actions.FindAction("Attack");
     }
 
     // Update is called once per frame
@@ -28,7 +30,7 @@ public class WeaponsScript : ObjectScript
     {
         //Debug.Log("Weapon Update Running");
         fireCD -= Time.deltaTime;
-        if(Mouse.current.leftButton.isPressed && ammo > 0 && fireCD <= 0)
+        if(Mouse.current.leftButton.isPressed && ammo > 0 && fireCD <= 0) //if(shootInput.wasPressedThisFrame())
         {
             //Debug.Log("Weapon Firing");
             Fire();

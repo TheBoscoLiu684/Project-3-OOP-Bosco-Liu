@@ -11,6 +11,7 @@ public class PlayerScript : CharacterScript
     public List<GameObject> guns;
     public int gunIndex;
     public int currentGun;
+
     void Start()
     {
         currentSpeed = speed;
