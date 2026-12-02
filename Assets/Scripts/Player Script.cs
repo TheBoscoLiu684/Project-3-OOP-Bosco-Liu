@@ -15,6 +15,7 @@ public class PlayerScript : CharacterScript
     void Start()
     {
         currentSpeed = speed;
+        //disable visibility of other guns but the first gun on start
         foreach(GameObject guns in guns)
         {
             guns.SetActive(false);
@@ -25,6 +26,7 @@ public class PlayerScript : CharacterScript
     // Update is called once per frame
     void Update()
     {
+        //movement with stafing
         Vector3 move = Vector3.zero;
         Vector3 forward = playerModel.forward;
         Vector3 right = playerModel.right;
@@ -47,7 +49,7 @@ public class PlayerScript : CharacterScript
             move += right;
         }
         rb.linearVelocity = move.normalized * currentSpeed;
-
+        //weapon switching
         if(Keyboard.current.digit1Key.wasPressedThisFrame)
         {
             WeaponSwitch(0);

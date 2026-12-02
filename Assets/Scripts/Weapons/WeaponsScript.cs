@@ -28,7 +28,6 @@ public class WeaponsScript : ObjectScript
     // Update is called once per frame
     void Update()
     {
-        //Debug.Log("Weapon Update Running");
         fireCD -= Time.deltaTime;
         if(Mouse.current.leftButton.isPressed && ammo > 0 && fireCD <= 0) //if(shootInput.wasPressedThisFrame())
         {
@@ -45,6 +44,7 @@ public class WeaponsScript : ObjectScript
 
     protected virtual void Fire()
     {
+        //shoots a raycast and line from gun muzzle to target
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, range))
         {

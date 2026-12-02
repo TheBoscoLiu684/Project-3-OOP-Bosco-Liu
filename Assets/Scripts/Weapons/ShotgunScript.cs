@@ -16,8 +16,10 @@ public class ShotgunScript : WeaponsScript
     protected override void Fire()
     {
         //Debug.Log("Shotgun fired!");
+        //shoots 10 raycasts with 10 line renderers for each raycasts
         for (int i = 0;  i < 10; i++)
         {
+            //bullet spread 
             Vector3 spread = new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f), 0);
             Vector3 direction = cam.transform.forward + cam.transform.right * spread.x + cam.transform.up * spread.y;
             direction.Normalize();

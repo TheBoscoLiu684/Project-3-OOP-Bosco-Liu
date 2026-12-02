@@ -14,8 +14,9 @@ public class AmmoTextUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //getting ammo from currently held gun
         WeaponsScript currentWeapon = player.guns[player.currentGun].GetComponent<WeaponsScript>();
-
+        //display
         ammoText.text = currentWeapon.ammo + " / " + currentWeapon.resAmmo;
     }
 }

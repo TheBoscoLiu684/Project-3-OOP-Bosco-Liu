@@ -21,6 +21,7 @@ public class PickUpScript : MonoBehaviour
         PlayerScript player = other.GetComponent<PlayerScript>();
         if(player != null)
         {
+            //give 1-3 ammo to all guns 
             foreach(GameObject guns in player.guns)
             {
                 WeaponsScript weapon = guns.GetComponent<WeaponsScript>();
