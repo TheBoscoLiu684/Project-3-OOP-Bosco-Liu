@@ -10,3 +10,8 @@ https://bigjigglydev.itch.io/shotgun-pack-psx-style (shotgun)
 
 https://foxh3ad.itch.io/lpammo (ammo)
 
+https://bitkiln.itch.io/psx-horror-monsters-free-sampler (normal zombie, hound)
+
+https://rafaelmarrtins.itch.io/aberration-psx-horror-creature (tank)
+
+https://imaginais.itch.io/grog-the-bloated-retro-psx-monster (spitter)
