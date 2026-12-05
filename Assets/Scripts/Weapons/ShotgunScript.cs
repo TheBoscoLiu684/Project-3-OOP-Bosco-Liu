@@ -25,12 +25,18 @@ public class ShotgunScript : WeaponsScript
             direction.Normalize();
             if (Physics.Raycast(cam.transform.position, direction, out RaycastHit hit, range))
             {
+                CharacterScript character = hit.transform.GetComponent<CharacterScript>();
                 bulletTrails[i].enabled = true;
                 bulletTrails[i].SetPosition(0, muzzle.position);
                 bulletTrails[i].SetPosition(1, hit.point);
                 StartCoroutine(HideBulletTrail(bulletTrails[i]));
                 muzzleFlash.Play();
-                Debug.Log(hit.transform.name);
+                //Debug.Log(hit.transform.name);
+                if (character != null)
+                {
+                    character.TakeDamage(damage);
+                    Debug.Log("hit for: " + damage);
+                }
             }
         }
         

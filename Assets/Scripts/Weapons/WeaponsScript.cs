@@ -46,14 +46,21 @@ public class WeaponsScript : ObjectScript
     {
         //shoots a raycast and line from gun muzzle to target
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        
         if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, range))
         {
+            CharacterScript character = hit.transform.GetComponent<CharacterScript>();
             bulletTrail.enabled = true;
             bulletTrail.SetPosition(0, muzzle.transform.position);
             bulletTrail.SetPosition(1, hit.point);
             StartCoroutine(HideBulletTrail());
             muzzleFlash.Play();
-            Debug.Log(hit.transform.name);
+            //Debug.Log(hit.transform.name);
+            if(character != null)
+            {
+                character.TakeDamage(damage);
+                Debug.Log("hit for: " + damage);
+            }
         }
         
     }
