@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class PlayerScript : CharacterScript
 {
@@ -77,5 +78,10 @@ public class PlayerScript : CharacterScript
         }
         currentGun = gunIndex;
         guns[currentGun].SetActive(true);
+    }
+
+    protected override void Die()
+    {
+        SceneManager.LoadScene("GameOver");
     }
 }

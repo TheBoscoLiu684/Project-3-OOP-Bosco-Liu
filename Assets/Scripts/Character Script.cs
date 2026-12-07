@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class CharacterScript : MonoBehaviour
 {
@@ -7,16 +6,10 @@ public class CharacterScript : MonoBehaviour
     public float currentSpeed;
     public float health;
     public bool isDead;
-    void Start()
-    {
-        
-    }
+    
 
     // Update is called once per frame
-    void Update()
-    {
-
-    }
+    
 
     public virtual void TakeDamage(float damage)
     {
@@ -31,7 +24,7 @@ public class CharacterScript : MonoBehaviour
     }
     protected virtual void Die()
     {
-        
-        Destroy(gameObject, 10f);
+        Debug.Log(gameObject.name + " is executing CharacterScript's Die function");
+        Destroy(gameObject);
     }
 }

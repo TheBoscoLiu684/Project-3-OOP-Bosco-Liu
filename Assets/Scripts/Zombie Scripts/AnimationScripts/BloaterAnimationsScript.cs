@@ -11,8 +11,7 @@ public class BloaterAnimationsScript : NormalZombieAnimations
     // Update is called once per frame
     protected override void Update()
     {
-        Debug.Log("Attacking: " + enemy.isAttacking +
-          " | Dead: " + enemy.isDead);
+        //Debug.Log("Attacking: " + enemy.isAttacking + " | Dead: " + enemy.isDead);
         base.Update();
     }
 }

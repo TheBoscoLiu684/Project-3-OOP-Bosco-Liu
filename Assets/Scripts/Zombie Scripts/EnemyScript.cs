@@ -9,6 +9,7 @@ public class EnemyScript : CharacterScript
     public Transform playerTarget;
     public NavMeshAgent zombie;
     public GameObject hurtbox;
+    public WaveManager waveManager;
 
     public float attackRange;
     public float speed;
@@ -21,6 +22,7 @@ public class EnemyScript : CharacterScript
     protected virtual void Start()
     {
         zombie = GetComponent<NavMeshAgent>();
+        playerTarget = GameObject.FindGameObjectWithTag("Player").transform;
         zombie.speed = speed;
         currentSpeed = speed;
         hurtbox.SetActive(false);
@@ -66,6 +68,7 @@ public class EnemyScript : CharacterScript
     {
         zombie.isStopped = true;
         zombie.enabled = false;
+        waveManager.RemoveEnemy(gameObject);
         base.Die();
     }
 }

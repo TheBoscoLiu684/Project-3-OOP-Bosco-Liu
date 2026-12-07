@@ -17,9 +17,10 @@ public class HurtboxScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        PlayerScript player = GetComponent<PlayerScript>();
+        PlayerScript player = other.GetComponent<PlayerScript>();
         if (player != null)
         {
+            Debug.Log("Player hit! Health: " + player.health);
             player.TakeDamage(damage);
         }
     }
