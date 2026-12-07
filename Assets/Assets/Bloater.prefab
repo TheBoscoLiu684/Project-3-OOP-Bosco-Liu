@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2047018706394301943}
   - component: {fileID: 447157205227271027}
   - component: {fileID: 3972575074219821333}
-  - component: {fileID: 6638039252118582556}
+  - component: {fileID: 5283060246257882835}
   m_Layer: 0
   m_Name: Bloater
   m_TagString: Untagged
@@ -131,7 +131,7 @@ MonoBehaviour:
   lungeCooldown: 4
   isAttacking: 0
   bloaterBoom: {fileID: 9185683260613234387}
---- !u!114 &6638039252118582556
+--- !u!114 &5283060246257882835
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -140,9 +140,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 4627120666113863934}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e69d89fbeaa052f4ab7a2349098d88a7, type: 3}
+  m_Script: {fileID: 11500000, guid: 06cc1e4eea1c6044597e5cdcdb807602, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BloaterAnimationsScript
+  m_EditorClassIdentifier: Assembly-CSharp::NormalZombieAnimations
   zombieAnim: {fileID: 7770823921111121818}
   enemy: {fileID: 3972575074219821333}
   zombie: {fileID: 447157205227271027}

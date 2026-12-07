@@ -3,8 +3,8 @@ using UnityEngine;
 public class PickUpScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public int minAmmo = 1;
-    public int maxAmmo = 3;
+    public int minAmmo = 3;
+    public int maxAmmo = 6;
     void Start()
     {
         
@@ -21,7 +21,7 @@ public class PickUpScript : MonoBehaviour
         PlayerScript player = other.GetComponent<PlayerScript>();
         if(player != null)
         {
-            //give 1-3 ammo to all guns 
+            //give 3-6 ammo to all guns 
             foreach(GameObject guns in player.guns)
             {
                 WeaponsScript weapon = guns.GetComponent<WeaponsScript>();

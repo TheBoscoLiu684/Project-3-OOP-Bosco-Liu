@@ -9,11 +9,11 @@ public class WaveManager : MonoBehaviour
     [System.Serializable]
     public class Wave
     {
-        public List<GameObject> wave;
+        public List<GameObject> wave;//allows being to create a list in a list. Stores the different waves 1-5.
     }
 
-    public List<Wave> waves;
-    public List<GameObject> activeEnemies;
+    public List<Wave> waves;//inside the wave list. stores the contents of each wave
+    public List<GameObject> activeEnemies;//list of active enemies in the scene aka not dead
     public Transform spawnPoint;
     public TextMeshProUGUI waveUI;
     public int currentWave;
@@ -22,13 +22,13 @@ public class WaveManager : MonoBehaviour
     void Start()
     {
         currentWave = 0;
-        StartCoroutine(SpawnWave());
+        StartCoroutine(SpawnNextWave());
 
     }
 
     void Update()
     {
-        if(!isCounting)
+        if(!isCounting)//if the timer for the spawning the next wave is not currently counting down. Update the UI
         {
             UpdateWaveUI();
         }
@@ -41,11 +41,12 @@ public class WaveManager : MonoBehaviour
     IEnumerator SpawnWave()
     {
         isSpawning = true;
-        foreach (GameObject enemy in waves[currentWave].wave)
+        foreach (GameObject enemy in waves[currentWave].wave)//spawns the contents of the "waves" list
         {
+            //int randomSpawn = Random.Range(0, spawnPoints.Count);
             GameObject spawn = Instantiate(enemy, spawnPoint.position, Quaternion.identity);
-            spawn.GetComponent<EnemyScript>().waveManager = this;
-            activeEnemies.Add(spawn);
+            spawn.GetComponent<EnemyScript>().waveManager = this;//ensures that enemies track onto the player when Instantiated
+            activeEnemies.Add(spawn);//adds the enemy to the active enemy list
             yield return new WaitForSeconds(1f);
         }
         isSpawning = false;
@@ -68,7 +69,7 @@ public class WaveManager : MonoBehaviour
     public void RemoveEnemy(GameObject enemy)
     {
         //Debug.Log("enemy removed, enemies remaining: " + activeEnemies.Count);
-        activeEnemies.Remove(enemy);
+        activeEnemies.Remove(enemy);//removes the enemy from the active enemy list when they die
     }
 
     void UpdateWaveUI()

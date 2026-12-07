@@ -54,7 +54,7 @@ public class EnemyScript : CharacterScript
 
         zombie.isStopped = false;
         zombie.speed = lungeSpeed;
-        Debug.Log("Lunging");
+        //Debug.Log("Lunging");
         Vector3 target = transform.position + transform.forward * lungeDistance;
         zombie.SetDestination(target);
         hurtbox.SetActive(true);

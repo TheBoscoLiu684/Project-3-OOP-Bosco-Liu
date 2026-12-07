@@ -25,6 +25,6 @@ public class CharacterScript : MonoBehaviour
     protected virtual void Die()
     {
         Debug.Log(gameObject.name + " is executing CharacterScript's Die function");
-        Destroy(gameObject);
+        Destroy(gameObject, 10f);
     }
 }
