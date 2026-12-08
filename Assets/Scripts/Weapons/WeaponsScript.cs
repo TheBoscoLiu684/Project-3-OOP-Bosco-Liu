@@ -16,6 +16,9 @@ public class WeaponsScript : ObjectScript
     public ParticleSystem muzzleFlash;
     public Transform muzzle;
     public LineRenderer bulletTrail;
+    public AudioSource gunSound;
+    public AudioClip fireSound;
+    public AudioClip reloadSound;
 
     public Camera cam;
 
@@ -49,17 +52,24 @@ public class WeaponsScript : ObjectScript
         
         if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, range))
         {
-            CharacterScript character = hit.transform.GetComponent<CharacterScript>();
+            float finalDamage = damage;
+            CharacterScript character = hit.transform.GetComponentInParent<CharacterScript>();
             bulletTrail.enabled = true;
             bulletTrail.SetPosition(0, muzzle.transform.position);
             bulletTrail.SetPosition(1, hit.point);
             StartCoroutine(HideBulletTrail());
             muzzleFlash.Play();
+            gunSound.PlayOneShot(fireSound);
+            if (hit.collider.CompareTag("Head"))
+            {
+                finalDamage *= 2;
+                Debug.Log("Headshot");
+            }
             //Debug.Log(hit.transform.name);
             if(character != null)
             {
-                character.TakeDamage(damage);
-                Debug.Log("hit for: " + damage);
+                character.TakeDamage(finalDamage);
+                Debug.Log("hit for: " + finalDamage);
             }
         }
         
@@ -71,6 +81,7 @@ public class WeaponsScript : ObjectScript
             yield break;
 
         Debug.Log("reloading");
+        gunSound.PlayOneShot(reloadSound);
         yield return new WaitForSeconds(reloadTime);
         int neededAmmo = magCap - ammo;//calculates how many bullets missing
         int ammoToReload = Mathf.Min(neededAmmo, resAmmo);//ensures that ammo doesn't overflow

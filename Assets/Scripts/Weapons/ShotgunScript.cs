@@ -25,17 +25,24 @@ public class ShotgunScript : WeaponsScript
             direction.Normalize();
             if (Physics.Raycast(cam.transform.position, direction, out RaycastHit hit, range))
             {
-                CharacterScript character = hit.transform.GetComponent<CharacterScript>();
+                float finalDamage = damage;
+                CharacterScript character = hit.transform.GetComponentInParent<CharacterScript>();
                 bulletTrails[i].enabled = true;
                 bulletTrails[i].SetPosition(0, muzzle.position);
                 bulletTrails[i].SetPosition(1, hit.point);
                 StartCoroutine(HideBulletTrail(bulletTrails[i]));
                 muzzleFlash.Play();
+                gunSound.PlayOneShot(fireSound);
+                if (hit.collider.CompareTag("Head"))
+                {
+                    finalDamage *= 2;
+                    Debug.Log("Headshot");
+                }
                 //Debug.Log(hit.transform.name);
                 if (character != null)
                 {
-                    character.TakeDamage(damage);
-                    Debug.Log("hit for: " + damage);
+                    character.TakeDamage(finalDamage);
+                    Debug.Log("hit for: " + finalDamage);
                 }
             }
         }

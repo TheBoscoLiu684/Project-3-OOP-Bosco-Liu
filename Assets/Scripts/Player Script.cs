@@ -2,19 +2,24 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.UI;
 public class PlayerScript : CharacterScript
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float maxHealth = 150;
     public Transform playerModel;
     public float speed = 3;
     public Rigidbody rb;
     public List<GameObject> guns;
     public int gunIndex;
     public int currentGun;
+    public Slider healthSlider;
 
     void Start()
     {
+        healthSlider.maxValue = maxHealth;
+        healthSlider.value = health;
+        health = Mathf.Clamp(health, 0f, maxHealth);
         currentSpeed = speed;
         //disable visibility of other guns but the first gun on start
         foreach(GameObject guns in guns)
@@ -63,7 +68,7 @@ public class PlayerScript : CharacterScript
         {
             WeaponSwitch(2);
         }
-
+        healthSlider.value = health;
     }
 
     void WeaponSwitch(int gunIndex)

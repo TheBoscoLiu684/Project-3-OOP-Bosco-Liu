@@ -3,11 +3,12 @@ using UnityEngine;
 public class PickUpScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public ParticleSystem particles;
     public int minAmmo = 3;
     public int maxAmmo = 6;
     void Start()
     {
-        
+        particles.Play();
     }
 
     // Update is called once per frame
