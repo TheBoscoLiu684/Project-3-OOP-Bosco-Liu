@@ -1,5 +1,13 @@
 # Project-3-OOP-Bosco-Liu
 
+References
+
+https://www.youtube.com/watch?v=THnivyG0Mvo (gun setup)
+
+https://www.youtube.com/watch?v=Dn_BUIVdAPg (weapon switch)
+
+https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/serializefield (serializedfield)
+
 Assets Used
 
 https://archive94.itch.io/psx-colt-pistol (pistol)
