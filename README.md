@@ -21,7 +21,9 @@ https://bilihuluhulu.itch.io/psx-late-night-convenience-store/download/eyJpZCI6N
 Sounds
 
 https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/883069/ (pistol)
+https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/854499/ (pistol Reload)
 
 https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855842/ (AK47)
+https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/674742/ (AK47 Reload)
 
 https://freesound.org/people/StormwaveAudio/sounds/614072/(zombie groan)
